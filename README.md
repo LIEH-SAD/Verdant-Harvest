@@ -155,4 +155,5 @@ foojay resolver 自动下载。
 
 ## 许可
 
-MIT
+MIT --> Apache-2.0
+[自0.0.2版本开始生效]
