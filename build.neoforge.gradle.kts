@@ -27,6 +27,8 @@ repositories {
 sourceSets.main {
     // Data generators write here; the folder is shared by every node.
     resources.srcDir(rootProject.file("src/generated/resources"))
+    // Version specific resources: 26.2 and 26.3 worldgen data layouts differ.
+    resources.srcDir(rootProject.file("src/$minecraftVersion/resources"))
 }
 
 java.toolchain.languageVersion = JavaLanguageVersion.of(25)

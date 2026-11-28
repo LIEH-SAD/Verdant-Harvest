@@ -1,0 +1,14 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "redstone",
+  "group": "wooden_pressure_plate",
+  "key": {
+    "#": "verdant_harvest:maple_planks"
+  },
+  "pattern": [
+    "##"
+  ],
+  "result": {
+    "id": "verdant_harvest:maple_pressure_plate"
+  }
+}

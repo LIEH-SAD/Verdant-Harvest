@@ -1,0 +1,16 @@
+{
+  "variants": {
+    "axis=x": {
+      "model": "verdant_harvest:block/maple_wood",
+      "x": 90,
+      "y": 90
+    },
+    "axis=y": {
+      "model": "verdant_harvest:block/maple_wood"
+    },
+    "axis=z": {
+      "model": "verdant_harvest:block/maple_wood",
+      "x": 90
+    }
+  }
+}

@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:block/template_wall_hanging_sign",
+  "textures": {
+    "all": "verdant_harvest:block/maple_hanging_sign",
+    "particle": "verdant_harvest:block/stripped_maple_log"
+  }
+}

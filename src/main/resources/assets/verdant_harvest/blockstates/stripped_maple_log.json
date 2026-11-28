@@ -1,0 +1,13 @@
+{
+  "variants": {
+    "axis=x": {
+      "model": "verdant_harvest:block/stripped_maple_log_x"
+    },
+    "axis=y": {
+      "model": "verdant_harvest:block/stripped_maple_log_y"
+    },
+    "axis=z": {
+      "model": "verdant_harvest:block/stripped_maple_log_z"
+    }
+  }
+}

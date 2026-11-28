@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:block/leaves",
+  "textures": {
+    "all": "verdant_harvest:block/maple_leaves"
+  }
+}

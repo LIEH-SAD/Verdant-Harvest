@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "building",
+  "group": "planks",
+  "ingredients": [
+    "#verdant_harvest:maple_logs"
+  ],
+  "result": {
+    "count": 4,
+    "id": "verdant_harvest:maple_planks"
+  }
+}

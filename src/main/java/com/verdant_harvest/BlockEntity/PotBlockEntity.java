@@ -194,7 +194,7 @@ public class PotBlockEntity extends BlockEntity implements Container, MenuProvid
     }
 
     private boolean canCraft(PotCookingRecipe recipe) {
-        ItemStack result = recipe.result();
+        ItemStack result = recipe.result().create();
         ItemStack resultSlot = this.items.get(RESULT_SLOT);
         if (resultSlot.isEmpty()) {
             return true;
@@ -227,7 +227,7 @@ public class PotBlockEntity extends BlockEntity implements Container, MenuProvid
             }
         }
         ItemStack resultSlot = this.items.get(RESULT_SLOT);
-        ItemStack result = recipe.result().copy();
+        ItemStack result = recipe.result().create();
         if (resultSlot.isEmpty()) {
             this.items.set(RESULT_SLOT, result);
         } else {

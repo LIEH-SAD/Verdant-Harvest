@@ -10,6 +10,7 @@ import net.minecraft.network.RegistryFriendlyByteBuf;
 import net.minecraft.network.codec.ByteBufCodecs;
 import net.minecraft.network.codec.StreamCodec;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.ItemStackTemplate;
 import net.minecraft.world.item.crafting.*;
 import net.minecraft.world.level.Level;
 
@@ -33,14 +34,14 @@ public class PotCookingRecipe implements Recipe<PotRecipeInput> {
             Codec.STRING.optionalFieldOf("group", "").forGetter(PotCookingRecipe::group),
             ShapedRecipePattern.MAP_CODEC.forGetter(PotCookingRecipe::pattern),
             Codec.INT.optionalFieldOf("cookingtime", 200).forGetter(PotCookingRecipe::cookingTime),
-            ItemStack.CODEC.fieldOf("result").forGetter(PotCookingRecipe::result)
+            ItemStackTemplate.CODEC.fieldOf("result").forGetter(PotCookingRecipe::result)
     ).apply(instance, PotCookingRecipe::new));
 
     public static final StreamCodec<RegistryFriendlyByteBuf, PotCookingRecipe> STREAM_CODEC = StreamCodec.composite(
             ByteBufCodecs.STRING_UTF8, PotCookingRecipe::group,
             ShapedRecipePattern.STREAM_CODEC, PotCookingRecipe::pattern,
             ByteBufCodecs.VAR_INT, PotCookingRecipe::cookingTime,
-            ItemStack.STREAM_CODEC, PotCookingRecipe::result,
+            ItemStackTemplate.STREAM_CODEC, PotCookingRecipe::result,
             PotCookingRecipe::new
     );
 
@@ -51,9 +52,9 @@ public class PotCookingRecipe implements Recipe<PotRecipeInput> {
     private final String group;
     private final ShapedRecipePattern pattern;
     private final int cookingTime;
-    private final ItemStack result;
+    private final ItemStackTemplate result;
 
-    public PotCookingRecipe(String group, ShapedRecipePattern pattern, int cookingTime, ItemStack result) {
+    public PotCookingRecipe(String group, ShapedRecipePattern pattern, int cookingTime, ItemStackTemplate result) {
         this.group = group;
         this.pattern = pattern;
         this.cookingTime = cookingTime;
@@ -100,7 +101,7 @@ public class PotCookingRecipe implements Recipe<PotRecipeInput> {
 
     @Override
     public ItemStack assemble(PotRecipeInput input) {
-        return this.result.copy();
+        return this.result.create();
     }
 
     @Override
@@ -141,7 +142,7 @@ public class PotCookingRecipe implements Recipe<PotRecipeInput> {
         return this.cookingTime;
     }
 
-    public ItemStack result() {
+    public ItemStackTemplate result() {
         return this.result;
     }
 }

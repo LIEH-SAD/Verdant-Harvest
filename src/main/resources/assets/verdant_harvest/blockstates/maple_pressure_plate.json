@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "powered=false": {
+      "model": "verdant_harvest:block/maple_pressure_plate"
+    },
+    "powered=true": {
+      "model": "verdant_harvest:block/maple_pressure_plate_down"
+    }
+  }
+}

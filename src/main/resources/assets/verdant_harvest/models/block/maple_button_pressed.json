@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:block/button_pressed",
+  "textures": {
+    "texture": "verdant_harvest:block/maple_planks"
+  }
+}

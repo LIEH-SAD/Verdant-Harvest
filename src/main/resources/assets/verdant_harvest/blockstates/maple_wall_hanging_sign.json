@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=east": {
+      "model": "verdant_harvest:block/maple_wall_hanging_sign",
+      "y": 270
+    },
+    "facing=north": {
+      "model": "verdant_harvest:block/maple_wall_hanging_sign",
+      "y": 180
+    },
+    "facing=south": {
+      "model": "verdant_harvest:block/maple_wall_hanging_sign"
+    },
+    "facing=west": {
+      "model": "verdant_harvest:block/maple_wall_hanging_sign",
+      "y": 90
+    }
+  }
+}

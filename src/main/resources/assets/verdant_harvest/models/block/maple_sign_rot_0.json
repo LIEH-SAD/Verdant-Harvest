@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:block/template_sign_rot_0",
+  "textures": {
+    "all": "verdant_harvest:block/maple_sign",
+    "particle": "verdant_harvest:block/maple_planks"
+  }
+}

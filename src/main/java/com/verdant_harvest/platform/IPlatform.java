@@ -68,4 +68,13 @@ public interface IPlatform {
      * NeoForge 通过 access transformer 将其放开，因此只有加载器模块才能调用。
      */
     <T extends AbstractContainerMenu> MenuType<T> createMenuType(MenuFactory<T> factory);
+
+    /**
+     * 在所有方块都进入注册表之后执行一次。
+     *
+     * <p>有些原版数据（例如 {@code BlockEntityType.SIGN} 的有效方块集合）是在原版代码里
+     * 用 {@code Set.of(...)} 固定下来的，新方块只能在注册完成后再补进去。Fabric 上对象
+     * 立即可用，因此直接执行；NeoForge 上要等 {@code RegisterEvent} 的方块阶段结束后再执行。
+     */
+    void afterBlocksRegistered(Runnable action);
 }

@@ -1,0 +1,22 @@
+{
+  "replace": false,
+  "values": [
+    "verdant_harvest:maple_log",
+    "verdant_harvest:maple_wood",
+    "verdant_harvest:stripped_maple_log",
+    "verdant_harvest:stripped_maple_wood",
+    "verdant_harvest:maple_planks",
+    "verdant_harvest:maple_stairs",
+    "verdant_harvest:maple_slab",
+    "verdant_harvest:maple_fence",
+    "verdant_harvest:maple_fence_gate",
+    "verdant_harvest:maple_door",
+    "verdant_harvest:maple_trapdoor",
+    "verdant_harvest:maple_button",
+    "verdant_harvest:maple_pressure_plate",
+    "verdant_harvest:maple_sign",
+    "verdant_harvest:maple_wall_sign",
+    "verdant_harvest:maple_hanging_sign",
+    "verdant_harvest:maple_wall_hanging_sign"
+  ]
+}

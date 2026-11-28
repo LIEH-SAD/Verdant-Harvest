@@ -54,5 +54,11 @@ public class FabricPlatform implements IPlatform {
         // Fabric API 的 classtweaker 放开了 MenuType 的私有构造器与 MenuSupplier。
         return new MenuType<>(factory::create, FeatureFlags.DEFAULT_FLAGS);
     }
+
+    @Override
+    public void afterBlocksRegistered(Runnable action) {
+        // Fabric 没有注册冻结窗口，方块在 register() 返回时就已经可以取用了。
+        action.run();
+    }
 }
 //?}

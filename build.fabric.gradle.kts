@@ -26,6 +26,11 @@ dependencies {
     implementation("net.fabricmc.fabric-api:fabric-api:${property("deps.fabric_api")}")
 }
 
+sourceSets.main {
+    // Version specific resources: 26.2 and 26.3 worldgen data layouts differ.
+    resources.srcDir(rootProject.file("src/$minecraftVersion/resources"))
+}
+
 fabricApi {
     configureDataGeneration {
         client = true

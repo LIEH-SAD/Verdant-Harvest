@@ -7,6 +7,7 @@ import com.verdant_harvest.platform.IPlatform;
 import com.verdant_harvest.platform.MenuFactory;
 import com.verdant_harvest.platform.RegistryEntry;
 import net.minecraft.core.Registry;
+import net.minecraft.core.registries.Registries;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.world.flag.FeatureFlags;
@@ -14,9 +15,11 @@ import net.minecraft.world.inventory.AbstractContainerMenu;
 import net.minecraft.world.inventory.MenuType;
 import net.minecraft.world.item.CreativeModeTab;
 import net.minecraft.world.item.ItemStack;
+import net.neoforged.bus.api.EventPriority;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.neoforge.registries.DeferredHolder;
 import net.neoforged.neoforge.registries.DeferredRegister;
+import net.neoforged.neoforge.registries.RegisterEvent;
 
 import java.util.LinkedHashMap;
 import java.util.Map;
@@ -76,6 +79,16 @@ public class NeoForgePlatform implements IPlatform {
     public <T extends AbstractContainerMenu> MenuType<T> createMenuType(MenuFactory<T> factory) {
         // NeoForge 的 access transformer 放开了 MenuType 的私有构造器与 MenuSupplier。
         return new MenuType<>(factory::create, FeatureFlags.DEFAULT_FLAGS);
+    }
+
+    @Override
+    public void afterBlocksRegistered(Runnable action) {
+        // 方块注册阶段结束后再执行；LOWEST 保证 DeferredRegister 自己的监听器先跑完。
+        this.modEventBus.addListener(EventPriority.LOWEST, RegisterEvent.class, event -> {
+            if (Registries.BLOCK.equals(event.getRegistryKey())) {
+                action.run();
+            }
+        });
     }
 }
 *///?}

@@ -1,12 +1,16 @@
 package com.verdant_harvest;
 
 import com.verdant_harvest.BlockEntity.BlockEntityTypes;
+import com.verdant_harvest.BlockEntity.MapleSignBlockEntities;
 import com.verdant_harvest.Blocks.Blocks;
+import com.verdant_harvest.Blocks.ModWoodTypes;
 import com.verdant_harvest.GameRules.GameRuleTypes;
 import com.verdant_harvest.Items.Items;
 import com.verdant_harvest.ItemsGroup.ItemsGroup;
 import com.verdant_harvest.ItemsGroup.ItemsGroupEvent;
 import com.verdant_harvest.mapping.IBlock;
+import com.verdant_harvest.platform.Platform;
+import com.verdant_harvest.worldgen.MapleForests;
 import net.minecraft.resources.Identifier;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -33,6 +37,8 @@ public class Init {
         initSteps.put("ItemsGroup", ItemsGroup::init);
         initSteps.put("ItemsGroupEvent", ItemsGroupEvent::init);
         initSteps.put("IBlock", IBlock::init);
+        initSteps.put("ModWoodTypes", ModWoodTypes::init);
+        initSteps.put("MapleForests", MapleForests::init);
         initSteps.put("Blocks", Blocks::init);
         initSteps.put("BlockEntityTypes", BlockEntityTypes::init);
         initSteps.put("GameRules", GameRuleTypes::init);
@@ -50,5 +56,8 @@ public class Init {
         long endTime = System.currentTimeMillis();
         long duration = endTime - startTime;
         LOGGER.info("Verdant Harvest has successfully registered in {} ms.", duration);
+
+        // 原版的一些“有效方块集合”是写死的，必须等注册结束后再补。
+        Platform.get().afterBlocksRegistered(MapleSignBlockEntities::register);
     }
 }

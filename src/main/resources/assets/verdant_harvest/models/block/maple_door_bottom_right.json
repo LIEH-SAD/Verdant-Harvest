@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:block/door_bottom_right",
+  "textures": {
+    "bottom": "verdant_harvest:block/maple_door_bottom",
+    "top": "verdant_harvest:block/maple_door_top"
+  }
+}
