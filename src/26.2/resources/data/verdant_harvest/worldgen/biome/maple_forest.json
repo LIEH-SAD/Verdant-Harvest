@@ -19,9 +19,9 @@
   "downfall": 0.8,
   "effects": {
     "water_color": "#2f6f7a",
-    "grass_color": "#ec4d38",
-    "foliage_color": "#d94a32",
-    "dry_foliage_color": "#b4552f"
+    "grass_color": "#6f0000",
+    "foliage_color": "#6f0000",
+    "dry_foliage_color": "#560503"
   },
   "features": [
     [],
@@ -79,6 +79,9 @@
       "minecraft:forest_flowers",
       "verdant_harvest:trees_maple",
       "verdant_harvest:trees_maple_tall",
+      "verdant_harvest:trees_maple_giant",
+      "verdant_harvest:trees_maple_small",
+      "verdant_harvest:trees_maple_slope",
       "minecraft:patch_bush",
       "minecraft:flower_default",
       "minecraft:patch_grass_forest",

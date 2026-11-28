@@ -3,9 +3,12 @@ package com.verdant_harvest.neoforge;
 //? if neoforge {
 /*import com.verdant_harvest.Client.Screen.PotScreen;
 import com.verdant_harvest.MenuTypes;
+import com.verdant_harvest.Particles.Particles;
 import com.verdant_harvest.platform.IClientPlatform;
+import net.minecraft.client.particle.FallingLeavesParticle;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.neoforge.client.event.RegisterMenuScreensEvent;
+import net.neoforged.neoforge.client.event.RegisterParticleProvidersEvent;
 
 // NeoForge 侧的客户端加载器服务实现。
 //
@@ -23,6 +26,13 @@ public class NeoForgeClientPlatform implements IClientPlatform {
     public void registerMenuScreens() {
         this.modEventBus.addListener((RegisterMenuScreensEvent event) ->
                 event.register(MenuTypes.POT_MENU, PotScreen::new));
+    }
+
+    @Override
+    public void registerParticleProviders() {
+        this.modEventBus.addListener(RegisterParticleProvidersEvent.class, event ->
+                event.registerSpriteSet(Particles.MAPLE_LEAF.get(),
+                        FallingLeavesParticle.CherryProvider::new));
     }
 }
 *///?}

@@ -22,8 +22,5 @@
   "item.verdant_harvest.corn": "Corn",
   "item.verdant_harvest.corn_kernel": "Corn Kernel",
   "item.verdant_harvest.popcorn": "Popcorn",
-  "item.verdant_harvest.roast_corn": "Roasted Corn",
-  "itemGroup.verdant_harvest.food": "Verdant Harvest Food",
-  "itemGroup.verdant_harvest.maple": "Verdant Harvest Maple",
-  "itemGroup.verdant_harvest.seed": "Verdant Harvest Seed"
+  "item.verdant_harvest.roast_corn": "Roasted Corn"
 }

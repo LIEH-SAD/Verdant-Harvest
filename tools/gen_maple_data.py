@@ -267,13 +267,15 @@ def write_tags() -> None:
           {"replace": False, "values": [ns("maple_forest")]})
     write(RES / "data/minecraft/tags/worldgen/biome/is_forest.json",
           {"replace": False, "values": [ns("maple_forest")]})
+    # 山岳标签让原版地表规则在陡坡上露出石头，配合枫林形成山地层次。
+    write(RES / "data/minecraft/tags/worldgen/biome/is_mountain.json",
+          {"replace": False, "values": [ns("maple_forest")]})
 
 
 # ---------------------------------------------------------------------------
 # lang
 # ---------------------------------------------------------------------------
 ZH = {
-    "itemGroup.verdant_harvest.maple": "丰年 —— 枫林",
     "block.verdant_harvest.maple_log": "枫木原木",
     "block.verdant_harvest.maple_wood": "枫木",
     "block.verdant_harvest.stripped_maple_log": "去皮枫木原木",
@@ -295,7 +297,6 @@ ZH = {
 }
 
 EN = {
-    "itemGroup.verdant_harvest.maple": "Verdant Harvest Maple",
     "block.verdant_harvest.maple_log": "Maple Log",
     "block.verdant_harvest.maple_wood": "Maple Wood",
     "block.verdant_harvest.stripped_maple_log": "Stripped Maple Log",
@@ -322,6 +323,9 @@ def merge_lang(name: str, additions: dict[str, str]) -> None:
     existing = {}
     if path.exists():
         existing = json.loads(path.read_text(encoding="utf-8"))
+    # the mod no longer registers its own creative tabs
+    existing = {key: value for key, value in existing.items()
+                if not key.startswith("itemGroup.verdant_harvest")}
     existing.update(additions)
     # keep the file sorted for easier diffs, like the existing file
     write(path, dict(sorted(existing.items())))
@@ -419,15 +423,32 @@ def placed_trees(feature: str, count: int) -> dict:
     }
 
 
+def slope_trees(feature: str, count: int) -> dict:
+    """山地版本：不要求地面能放树苗，让树也能长在陡坡的石头/砂砾上。"""
+    placed = placed_trees(feature, count)
+    placed["placement"] = [
+        step for step in placed["placement"]
+        if step["type"] != "minecraft:block_predicate_filter"
+    ]
+    return placed
+
+
 def write_worldgen_262(forest: dict) -> None:
     root = WORLDGEN_262
     write(root / "configured_feature/maple_tree.json",
           configured_tree(base_height=5, rand_a=2, foliage_height=3, foliage_radius=3, offset=0))
     write(root / "configured_feature/maple_tree_tall.json",
           configured_tree(base_height=7, rand_a=3, foliage_height=4, foliage_radius=3, offset=0))
+    write(root / "configured_feature/maple_tree_giant.json",
+          configured_tree(base_height=9, rand_a=3, foliage_height=5, foliage_radius=4, offset=0))
+    write(root / "configured_feature/maple_tree_small.json",
+          configured_tree(base_height=3, rand_a=1, foliage_height=2, foliage_radius=2, offset=0))
 
-    write(root / "placed_feature/trees_maple.json", placed_trees("maple_tree", 7))
-    write(root / "placed_feature/trees_maple_tall.json", placed_trees("maple_tree_tall", 4))
+    write(root / "placed_feature/trees_maple.json", placed_trees("maple_tree", 6))
+    write(root / "placed_feature/trees_maple_tall.json", placed_trees("maple_tree_tall", 3))
+    write(root / "placed_feature/trees_maple_giant.json", placed_trees("maple_tree_giant", 2))
+    write(root / "placed_feature/trees_maple_small.json", placed_trees("maple_tree_small", 6))
+    write(root / "placed_feature/trees_maple_slope.json", slope_trees("maple_tree_small", 8))
     write(root / "biome/maple_forest.json", forest)
 
 
@@ -484,6 +505,15 @@ def modern_placed_trees(feature: str, count: int) -> dict:
     }
 
 
+def modern_slope_trees(feature: str, count: int) -> dict:
+    placed = modern_placed_trees(feature, count)
+    placed["placement"] = [
+        step for step in placed["placement"]
+        if step["type"] != "minecraft:block_predicate_filter"
+    ]
+    return placed
+
+
 def convert_spawners(spawners: dict) -> dict:
     """26.2 spawners -> 26.3 `spawns_by_category` (min/maxCount -> count)."""
     converted = {}
@@ -507,9 +537,16 @@ def write_worldgen_263(forest: dict) -> None:
           modern_tree(base_height=5, rand_a=2, foliage_height=3, foliage_radius=3, offset=0))
     write(root / "feature/maple_tree_tall.json",
           modern_tree(base_height=7, rand_a=3, foliage_height=4, foliage_radius=3, offset=0))
+    write(root / "feature/maple_tree_giant.json",
+          modern_tree(base_height=9, rand_a=3, foliage_height=5, foliage_radius=4, offset=0))
+    write(root / "feature/maple_tree_small.json",
+          modern_tree(base_height=3, rand_a=1, foliage_height=2, foliage_radius=2, offset=0))
 
-    write(root / "placed_feature/trees_maple.json", modern_placed_trees("maple_tree", 7))
-    write(root / "placed_feature/trees_maple_tall.json", modern_placed_trees("maple_tree_tall", 4))
+    write(root / "placed_feature/trees_maple.json", modern_placed_trees("maple_tree", 6))
+    write(root / "placed_feature/trees_maple_tall.json", modern_placed_trees("maple_tree_tall", 3))
+    write(root / "placed_feature/trees_maple_giant.json", modern_placed_trees("maple_tree_giant", 2))
+    write(root / "placed_feature/trees_maple_small.json", modern_placed_trees("maple_tree_small", 6))
+    write(root / "placed_feature/trees_maple_slope.json", modern_slope_trees("maple_tree_small", 8))
 
     biome = json.loads(json.dumps(forest))
     biome["attributes"]["minecraft:gameplay/natural_mob_spawns"] = {
@@ -527,9 +564,9 @@ def write_worldgen() -> None:
     forest = json.loads((VANILLA / "data/minecraft/worldgen/biome/forest.json").read_text(encoding="utf-8"))
     forest["effects"] = {
         "water_color": "#2f6f7a",
-        "grass_color": "#ec4d38",
-        "foliage_color": "#d94a32",
-        "dry_foliage_color": "#b4552f",
+        "grass_color": "#6f0000",
+        "foliage_color": "#6f0000",
+        "dry_foliage_color": "#560503",
     }
     forest["attributes"] = {
         "minecraft:audio/background_music": {
@@ -551,6 +588,9 @@ def write_worldgen() -> None:
         "minecraft:forest_flowers",
         ns("trees_maple"),
         ns("trees_maple_tall"),
+        ns("trees_maple_giant"),
+        ns("trees_maple_small"),
+        ns("trees_maple_slope"),
         "minecraft:patch_bush",
         "minecraft:flower_default",
         "minecraft:patch_grass_forest",
@@ -578,6 +618,9 @@ def write_misc() -> None:
     # leaf texture mipmapping, matching the vanilla leaf declaration
     write(ASSETS / "textures/block/maple_leaves.png.mcmeta",
           {"texture": {"mipmap_strategy": "dark_cutout"}})
+    # custom falling-leaf particle sprites
+    write(ASSETS / "particles/maple_leaf.json",
+          {"textures": [ns(f"maple_leaf_{i}") for i in range(8)]})
     write_tags()
     merge_lang("zh_cn.json", ZH)
     merge_lang("en_us.json", EN)

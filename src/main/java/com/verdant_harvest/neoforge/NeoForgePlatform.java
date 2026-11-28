@@ -1,29 +1,30 @@
 package com.verdant_harvest.neoforge;
 
 //? if neoforge {
-/*import com.verdant_harvest.Init;
-import com.verdant_harvest.platform.CreativeTabOutput;
+/*import com.verdant_harvest.Blocks.Blocks;
+import com.verdant_harvest.Init;
+import com.verdant_harvest.Items.Items;
 import com.verdant_harvest.platform.IPlatform;
 import com.verdant_harvest.platform.MenuFactory;
 import com.verdant_harvest.platform.RegistryEntry;
 import net.minecraft.core.Registry;
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
-import net.minecraft.network.chat.Component;
+import net.minecraft.resources.Identifier;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.world.flag.FeatureFlags;
 import net.minecraft.world.inventory.AbstractContainerMenu;
 import net.minecraft.world.inventory.MenuType;
 import net.minecraft.world.item.CreativeModeTab;
-import net.minecraft.world.item.ItemStack;
 import net.neoforged.bus.api.EventPriority;
 import net.neoforged.bus.api.IEventBus;
+import net.neoforged.neoforge.event.BuildCreativeModeTabContentsEvent;
 import net.neoforged.neoforge.registries.DeferredHolder;
 import net.neoforged.neoforge.registries.DeferredRegister;
 import net.neoforged.neoforge.registries.RegisterEvent;
 
 import java.util.LinkedHashMap;
 import java.util.Map;
-import java.util.function.Consumer;
 import java.util.function.Supplier;
 
 // NeoForge 侧的通用加载器服务实现。
@@ -64,21 +65,44 @@ public class NeoForgePlatform implements IPlatform {
     }
 
     @Override
-    public CreativeModeTab createCreativeModeTab(Component title, Supplier<ItemStack> icon,
-            Consumer<CreativeTabOutput> displayItems) {
-        // NeoForge 向 CreativeModeTab 补丁了无参 builder()，它会按 mod id 自动分配 row/column；
-        // CreativeModeTab.Output 则由 NeoForge 的 access transformer 放开。
-        return CreativeModeTab.builder()
-                .title(title)
-                .icon(icon)
-                .displayItems((parameters, output) -> displayItems.accept(item -> output.accept(item)))
-                .build();
-    }
-
-    @Override
     public <T extends AbstractContainerMenu> MenuType<T> createMenuType(MenuFactory<T> factory) {
         // NeoForge 的 access transformer 放开了 MenuType 的私有构造器与 MenuSupplier。
         return new MenuType<>(factory::create, FeatureFlags.DEFAULT_FLAGS);
+    }
+
+    @Override
+    public void addCreativeTabItems() {
+        this.modEventBus.addListener(BuildCreativeModeTabContentsEvent.class, event -> {
+            ResourceKey<CreativeModeTab> tabKey = event.getTabKey();
+            if (tabKey.equals(tab("building_blocks"))) {
+                event.accept(Blocks.MAPLE_PLANKS.get());
+                event.accept(Blocks.MAPLE_STAIRS.get());
+                event.accept(Blocks.MAPLE_SLAB.get());
+                event.accept(Blocks.MAPLE_FENCE.get());
+                event.accept(Blocks.MAPLE_FENCE_GATE.get());
+            } else if (tabKey.equals(tab("natural_blocks"))) {
+                event.accept(Blocks.MAPLE_LOG.get());
+                event.accept(Blocks.MAPLE_WOOD.get());
+                event.accept(Blocks.STRIPPED_MAPLE_LOG.get());
+                event.accept(Blocks.STRIPPED_MAPLE_WOOD.get());
+                event.accept(Blocks.MAPLE_LEAVES.get());
+                event.accept(Blocks.MAPLE_SAPLING.get());
+            } else if (tabKey.equals(tab("functional_blocks"))) {
+                event.accept(Blocks.POT.get());
+                event.accept(Items.MAPLE_SIGN.get());
+                event.accept(Items.MAPLE_HANGING_SIGN.get());
+            } else if (tabKey.equals(tab("redstone_blocks"))) {
+                event.accept(Items.MAPLE_DOOR.get());
+                event.accept(Blocks.MAPLE_TRAPDOOR.get());
+                event.accept(Blocks.MAPLE_BUTTON.get());
+                event.accept(Blocks.MAPLE_PRESSURE_PLATE.get());
+            } else if (tabKey.equals(tab("food_and_drinks"))) {
+                event.accept(Items.CORN.get());
+                event.accept(Items.ROAST_CORN.get());
+                event.accept(Items.CORN_KERNEL.get());
+                event.accept(Items.POPCORN.get());
+            }
+        });
     }
 
     @Override
@@ -89,6 +113,10 @@ public class NeoForgePlatform implements IPlatform {
                 action.run();
             }
         });
+    }
+
+    private static ResourceKey<CreativeModeTab> tab(String id) {
+        return ResourceKey.create(BuiltInRegistries.CREATIVE_MODE_TAB.key(), Identifier.withDefaultNamespace(id));
     }
 }
 *///?}

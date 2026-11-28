@@ -11,4 +11,7 @@ public interface IClientPlatform {
 
     /** 向加载器的界面注册表登记本模组的菜单界面。 */
     void registerMenuScreens();
+
+    /** 向加载器的粒子注册表登记本模组的粒子提供者。 */
+    void registerParticleProviders();
 }

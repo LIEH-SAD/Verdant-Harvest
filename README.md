@@ -69,20 +69,32 @@ foojay resolver 自动下载。
 
 ## 枫林
 
-新增的红色枫林与配套枫木方块，主色以 `#751F1D` 为基准，草方块颜色以 `#EC4D38`
-为基准向深红延伸（群系 JSON 的 `effects.grass_color` / `foliage_color`）。
+新增的红色枫林与配套枫木方块。贴图沿用**原版樱花木套装的明暗结构**（木板行、树皮沟槽、
+树叶簇、门板/活板门格栅），只把色相重映射为红棕木色与红叶色板，保留原版 16×16
+的辨识度（告示牌按原版规格保留 32×32）。木材使用偏红棕的枫木色，叶片/粒子使用鲜红、朱红
+与少量橙色高光；地形/草皮颜色为 `#6F0000`（群系 JSON 的 `effects.grass_color` /
+`foliage_color`）。
 
-* 群系 `verdant_harvest:maple_forest`：红色枫树、红色草皮、暖色天空与雾、
-  秋季林地音效与刷怪配置；会替换主世界部分“森林”气候区（奇怪度中段），
-  与森林交错生成。
+* 群系 `verdant_harvest:maple_forest`：红色枫树、深红草皮、暖色天空与雾、
+  秋季林地音效与刷怪配置。
+* 地形：只替换风袭/山地类气候（风袭森林、风袭丘陵、风袭砂砾丘陵、石峰），
+  并且只取两个“奇怪度”区间；不再替换平地森林，也不会占满所有山地。
+  实测出生点附近最近枫林约 **2900 格**，其他方向通常 1500–3400 格，属于稀有景观，
+  分布在山体上（常见 Y=128 / Y=192）。
 * 方块：枫木原木/木头、去皮原木/木头、木板、楼梯、台阶、栅栏、栅栏门、门、
   活板门、按钮、压力板、告示牌、悬挂告示牌、枫树叶、枫树苗（含完整掉落表、
-  配方、标签与运输/建筑配方进度）。
-* 树苗会长成 `maple_tree`；枫林里同时生成较矮与较高的两种枫树。
-* 新增创造模式物品栏“丰年 —— 枫林”。
+  配方、标签与建筑/运输配方进度）。
+* 树苗会长成 `maple_tree`；枫林里同时生成小枫树、普通枫树、高枫树与巨型枫树四种，
+  陡坡上还有一组不要求“可放树苗”的补充枫树，让山体也有红色树冠。
+* 枫树叶使用自定义飘落粒子 `verdant_harvest:maple_leaf`：16×16 五裂枫叶轮廓、
+  鲜红/朱红/橙色脉络，替换原版通用树叶粒子。
+* 不再注册模组自己的创造模式物品栏：枫木方块与食物分别加入原版
+  “建筑/自然/功能/红石/食物”物品栏。
 
 方块/物品模型与贴图由 `tools/gen_maple_textures.py`、`tools/gen_maple_data.py`
 生成（后者从原版樱花木数据克隆状态映射、配方与进度，只替换命名空间）。
+
+## 平台差异如何处理
 
 `src/main/java` 里的共享代码不直接引用加载器 API：两个加载器真正不一致的地方集中在
 `com/verdant_harvest/platform/`，由各加载器入口点在 `Init.init()` 之前安装自己的实现。
@@ -91,7 +103,7 @@ foojay resolver 自动下载。
 | --- | --- | --- | --- |
 | `IPlatform#register` | 对象创建时机 | 立即创建并 `Registry.register` | 交给 `DeferredRegister`，在 RegisterEvent 中创建 |
 | `IPlatform#registerInstance` | 已存在对象的注册时机 | 立即注册 | 延迟到 RegisterEvent |
-| `IPlatform#createCreativeModeTab` | 物品栏构建方式 | `FabricCreativeModeTab.builder()` | 无参 `CreativeModeTab.builder()`（NeoForge 补丁） |
+| `IPlatform#addCreativeTabItems` | 原版物品栏修改方式 | `CreativeModeTabEvents` | `BuildCreativeModeTabContentsEvent` |
 | `IPlatform#createMenuType` | `MenuType` 构造器可见性 | 由 Fabric API 的 classtweaker 放开 | 由 NeoForge 的 access transformer 放开 |
 | `IPlatform#afterBlocksRegistered` | 注册完成后的补全时机 | 立即执行 | `RegisterEvent`（BLOCK，LOWEST）后执行 |
 | `IClientPlatform#registerMenuScreens` | 界面注册入口 | `MenuScreens.register` | `RegisterMenuScreensEvent` |
@@ -125,11 +137,18 @@ foojay resolver 自动下载。
 
 - `:26.2-fabric:build`、`:26.3-fabric:build` 成功。
 - 两个版本都能启动开发服务器，并用 `/locate biome verdant_harvest:maple_forest`
-  在出生点附近定位到枫林；枫林内自然生成了大量枫树（枫木原木/枫树叶）。
+  定位到枫林：枫林只在两个奇怪度区间的风袭/山地气候出现，实测出生点最近约 2900 格，
+  其余方向多为 1500–3400 格；找到的位置在山体上（Y=128 / Y=192）。
+- 16×16 枫木/树叶/门贴图与 16×16 枫叶粒子、32×32 告示牌贴图均通过资源校验，无缺失贴图。
 - 两个版本都能放置枫木方块，告示牌/悬挂告示牌会正确创建 `minecraft:sign` 方块实体；
   枫木墙告示牌、活板门等掉落表与配方在服务器加载时无报错。
 - 两个版本中枫树苗都会在随机刻下长成枫树（测试时把 `random_tick_speed` 调到 1000）。
+- 客户端实测：枫林山体可见红色树冠与石质山坡；建筑物品栏中出现“枫木楼梯”等枫木方块；
+  自定义 `maple_leaf` 粒子命令可正常显示红色枫叶。
 - 26.2/26.3 客户端能加载枫木模型与贴图（无缺失模型/贴图日志）。
+- 模组自己的创造模式物品栏已移除；物品通过 `CreativeModeTabEvents` /
+  `BuildCreativeModeTabContentsEvent` 挂到原版物品栏，服务端注册步骤中的
+  `CreativeTabs` 阶段正常执行，Fabric 两个节点编译通过。
 - NeoForge 节点需要访问 `maven.neoforged.net` 拉取 ModDevGradle 工具链；
   本次开发环境该域名不可达，因此最近一次改动未能在本机复测 NeoForge 节点
   （Fabric 节点的共享代码与平台接口已编译通过）。

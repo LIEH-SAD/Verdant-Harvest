@@ -56,25 +56,26 @@ public final class MapleForests {
             "maple", WeightedList.of(MAPLE_TREE), WeightedList.of(), WeightedList.of(), MAPLE_TREE);
     *///?}
 
-    /** 枫林占据主世界的“奇怪度”中段：[0.2667, 0.4] 与 [-0.4, -0.2667]。 */
-    private static final long WEIRDNESS_MID_POSITIVE = Climate.quantizeCoord(1.0F / 3.0F);
-    private static final long WEIRDNESS_MID_NEGATIVE = Climate.quantizeCoord(-1.0F / 3.0F);
+    /**
+     * 枫林只替换风袭/山地气候，不再占用平地森林；山地气候也只取两个
+     * “奇怪度”区间，避免整片山地都被枫林占满。
+     */
+    private static final long[] WEIRDNESS_MIDPOINTS = {
+            Climate.quantizeCoord(-1.0F / 3.0F),
+            Climate.quantizeCoord(1.0F / 3.0F),
+    };
 
     private MapleForests() {
     }
 
-    /**
-     * 判断某个气候参数点是否落在枫林选取的奇怪度区间内。
-     *
-     * <p>用区间中点判断而不是比较端点：原版的区间端点是 {@code float} 量化成
-     * {@code long} 的，直接比较端点容易被最后一位的舍入差异影响。
-     */
+    /** 判断一个山地气候点是否落在枫林选定的奇怪度区间。 */
     public static boolean isMapleClimateBand(Climate.Parameter weirdness) {
-        return contains(weirdness, WEIRDNESS_MID_POSITIVE) || contains(weirdness, WEIRDNESS_MID_NEGATIVE);
-    }
-
-    private static boolean contains(Climate.Parameter parameter, long value) {
-        return parameter.min() <= value && value <= parameter.max();
+        for (long midpoint : WEIRDNESS_MIDPOINTS) {
+            if (weirdness.min() <= midpoint && midpoint <= weirdness.max()) {
+                return true;
+            }
+        }
+        return false;
     }
 
     public static void init() {

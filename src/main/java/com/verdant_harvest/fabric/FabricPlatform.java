@@ -1,21 +1,21 @@
 package com.verdant_harvest.fabric;
 
 //? if fabric {
-import com.verdant_harvest.platform.CreativeTabOutput;
+import com.verdant_harvest.Blocks.Blocks;
+import com.verdant_harvest.Items.Items;
 import com.verdant_harvest.platform.IPlatform;
 import com.verdant_harvest.platform.MenuFactory;
 import com.verdant_harvest.platform.RegistryEntry;
-import net.fabricmc.fabric.api.creativetab.v1.FabricCreativeModeTab;
+import net.fabricmc.fabric.api.creativetab.v1.CreativeModeTabEvents;
 import net.minecraft.core.Registry;
-import net.minecraft.network.chat.Component;
+import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.resources.Identifier;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.world.flag.FeatureFlags;
 import net.minecraft.world.inventory.AbstractContainerMenu;
 import net.minecraft.world.inventory.MenuType;
 import net.minecraft.world.item.CreativeModeTab;
-import net.minecraft.world.item.ItemStack;
 
-import java.util.function.Consumer;
 import java.util.function.Supplier;
 
 /**
@@ -38,27 +38,55 @@ public class FabricPlatform implements IPlatform {
     }
 
     @Override
-    public CreativeModeTab createCreativeModeTab(Component title, Supplier<ItemStack> icon,
-            Consumer<CreativeTabOutput> displayItems) {
-        // Fabric 要求用 FabricCreativeModeTab.builder()（row 为 null、column 为 -1），
-        // 并由 Fabric API 的 classtweaker 放开 CreativeModeTab.Output。
-        return FabricCreativeModeTab.builder()
-                .title(title)
-                .icon(icon)
-                .displayItems((parameters, output) -> displayItems.accept(item -> output.accept(item)))
-                .build();
-    }
-
-    @Override
     public <T extends AbstractContainerMenu> MenuType<T> createMenuType(MenuFactory<T> factory) {
         // Fabric API 的 classtweaker 放开了 MenuType 的私有构造器与 MenuSupplier。
         return new MenuType<>(factory::create, FeatureFlags.DEFAULT_FLAGS);
     }
 
     @Override
+    public void addCreativeTabItems() {
+        CreativeModeTabEvents.modifyOutputEvent(tab("building_blocks")).register(output -> {
+            output.accept(Blocks.MAPLE_PLANKS.get());
+            output.accept(Blocks.MAPLE_STAIRS.get());
+            output.accept(Blocks.MAPLE_SLAB.get());
+            output.accept(Blocks.MAPLE_FENCE.get());
+            output.accept(Blocks.MAPLE_FENCE_GATE.get());
+        });
+        CreativeModeTabEvents.modifyOutputEvent(tab("natural_blocks")).register(output -> {
+            output.accept(Blocks.MAPLE_LOG.get());
+            output.accept(Blocks.MAPLE_WOOD.get());
+            output.accept(Blocks.STRIPPED_MAPLE_LOG.get());
+            output.accept(Blocks.STRIPPED_MAPLE_WOOD.get());
+            output.accept(Blocks.MAPLE_LEAVES.get());
+            output.accept(Blocks.MAPLE_SAPLING.get());
+        });
+        CreativeModeTabEvents.modifyOutputEvent(tab("functional_blocks")).register(output -> {
+            output.accept(Blocks.POT.get());
+            output.accept(Items.MAPLE_SIGN.get());
+            output.accept(Items.MAPLE_HANGING_SIGN.get());
+        });
+        CreativeModeTabEvents.modifyOutputEvent(tab("redstone_blocks")).register(output -> {
+            output.accept(Items.MAPLE_DOOR.get());
+            output.accept(Blocks.MAPLE_TRAPDOOR.get());
+            output.accept(Blocks.MAPLE_BUTTON.get());
+            output.accept(Blocks.MAPLE_PRESSURE_PLATE.get());
+        });
+        CreativeModeTabEvents.modifyOutputEvent(tab("food_and_drinks")).register(output -> {
+            output.accept(Items.CORN.get());
+            output.accept(Items.ROAST_CORN.get());
+            output.accept(Items.CORN_KERNEL.get());
+            output.accept(Items.POPCORN.get());
+        });
+    }
+
+    @Override
     public void afterBlocksRegistered(Runnable action) {
         // Fabric 没有注册冻结窗口，方块在 register() 返回时就已经可以取用了。
         action.run();
+    }
+
+    private static ResourceKey<CreativeModeTab> tab(String id) {
+        return ResourceKey.create(BuiltInRegistries.CREATIVE_MODE_TAB.key(), Identifier.withDefaultNamespace(id));
     }
 }
 //?}

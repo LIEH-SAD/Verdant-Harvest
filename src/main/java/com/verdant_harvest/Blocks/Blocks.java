@@ -3,6 +3,7 @@ package com.verdant_harvest.Blocks;
 import com.verdant_harvest.Blocks.Block.BlockCorn;
 import com.verdant_harvest.Blocks.Block.BlockMapleButton;
 import com.verdant_harvest.Blocks.Block.BlockMapleDoor;
+import com.verdant_harvest.Blocks.Block.BlockMapleLeaves;
 import com.verdant_harvest.Blocks.Block.BlockMaplePressurePlate;
 import com.verdant_harvest.Blocks.Block.BlockMapleSapling;
 import com.verdant_harvest.Blocks.Block.BlockMapleStairs;
@@ -19,7 +20,6 @@ import net.minecraft.world.level.block.RotatedPillarBlock;
 import net.minecraft.world.level.block.SlabBlock;
 import net.minecraft.world.level.block.SoundType;
 import net.minecraft.world.level.block.StandingSignBlock;
-import net.minecraft.world.level.block.TintedParticleLeavesBlock;
 import net.minecraft.world.level.block.WallHangingSignBlock;
 import net.minecraft.world.level.block.WallSignBlock;
 import net.minecraft.world.level.block.state.BlockBehaviour;
@@ -75,7 +75,7 @@ public class Blocks {
             properties -> new WallHangingSignBlock(ModWoodTypes.MAPLE, properties), hangingSignProperties(), false);
 
     public static final RegistryEntry<Block> MAPLE_LEAVES = register("maple_leaves",
-            properties -> new TintedParticleLeavesBlock(0.02F, properties), leavesProperties(), true);
+            BlockMapleLeaves::new, leavesProperties(), true);
     public static final RegistryEntry<Block> MAPLE_SAPLING = register("maple_sapling",
             properties -> new BlockMapleSapling(MapleForests.MAPLE_TREE_GROWER, properties), saplingProperties(), true);
 

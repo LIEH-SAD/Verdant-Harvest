@@ -1,15 +1,11 @@
 package com.verdant_harvest.platform;
 
 import net.minecraft.core.Registry;
-import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.world.inventory.AbstractContainerMenu;
 import net.minecraft.world.inventory.MenuType;
-import net.minecraft.world.item.CreativeModeTab;
-import net.minecraft.world.item.ItemStack;
 
-import java.util.function.Consumer;
 import java.util.function.Supplier;
 
 /**
@@ -52,22 +48,20 @@ public interface IPlatform {
     }
 
     /**
-     * 构建一个自定义创造模式物品栏。
-     *
-     * <p>Fabric 与 NeoForge 构造物品栏的方式不同：Fabric 必须使用
-     * {@code FabricCreativeModeTab.builder()}（row 为 {@code null}、column 为 {@code -1}），
-     * 而 NeoForge 向 {@code CreativeModeTab} 补丁了一个无参的 {@code builder()}。
-     */
-    CreativeModeTab createCreativeModeTab(Component title, Supplier<ItemStack> icon,
-            Consumer<CreativeTabOutput> displayItems);
-
-    /**
      * 构建一个 {@link MenuType}。
      *
      * <p>原版把构造器与 {@code MenuSupplier} 都设为私有，Fabric 通过 classtweaker、
      * NeoForge 通过 access transformer 将其放开，因此只有加载器模块才能调用。
      */
     <T extends AbstractContainerMenu> MenuType<T> createMenuType(MenuFactory<T> factory);
+
+    /**
+     * 把本模组的物品加进原版创造模式物品栏（建筑、自然、功能、红石、食物）。
+     *
+     * <p>Fabric 通过 {@code CreativeModeTabEvents} 修改标签页，NeoForge 监听
+     * {@code BuildCreativeModeTabContentsEvent}；模组不再注册自己的物品栏。
+     */
+    void addCreativeTabItems();
 
     /**
      * 在所有方块都进入注册表之后执行一次。

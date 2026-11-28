@@ -6,8 +6,7 @@ import com.verdant_harvest.Blocks.Blocks;
 import com.verdant_harvest.Blocks.ModWoodTypes;
 import com.verdant_harvest.GameRules.GameRuleTypes;
 import com.verdant_harvest.Items.Items;
-import com.verdant_harvest.ItemsGroup.ItemsGroup;
-import com.verdant_harvest.ItemsGroup.ItemsGroupEvent;
+import com.verdant_harvest.Particles.Particles;
 import com.verdant_harvest.mapping.IBlock;
 import com.verdant_harvest.platform.Platform;
 import com.verdant_harvest.worldgen.MapleForests;
@@ -34,16 +33,16 @@ public class Init {
         LOGGER.info("Hello Verdant Harvest!");
         long startTime = System.currentTimeMillis();
         Map<String, Runnable> initSteps = new LinkedHashMap();
-        initSteps.put("ItemsGroup", ItemsGroup::init);
-        initSteps.put("ItemsGroupEvent", ItemsGroupEvent::init);
         initSteps.put("IBlock", IBlock::init);
         initSteps.put("ModWoodTypes", ModWoodTypes::init);
         initSteps.put("MapleForests", MapleForests::init);
+        initSteps.put("Particles", Particles::init);
         initSteps.put("Blocks", Blocks::init);
         initSteps.put("BlockEntityTypes", BlockEntityTypes::init);
         initSteps.put("GameRules", GameRuleTypes::init);
         initSteps.put("MenuTypes", MenuTypes::init);
         initSteps.put("Items", Items::init);
+        initSteps.put("CreativeTabs", () -> Platform.get().addCreativeTabItems());
         initSteps.put("Packet", (Runnable)() -> {});
         int currentStep = 1;
 

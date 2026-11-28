@@ -23,6 +23,7 @@ public class InitClient {
         Map<String, Runnable> initSteps = new LinkedHashMap();
         initSteps.put("Packet", (Runnable)() -> {});
         initSteps.put("MenuScreens", () -> Platform.getClient().registerMenuScreens());
+        initSteps.put("ParticleProviders", () -> Platform.getClient().registerParticleProviders());
         int currentStep = 1;
 
         for(Map.Entry<String, Runnable> step : initSteps.entrySet()) {
